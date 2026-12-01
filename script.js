@@ -6,17 +6,17 @@
   var FREE_SHIPPING_AT = 75;
   var SHIPPING_FEE = 6;
 
-  // ---- Products (swap the emoji for image URLs if you like) ----
+  // ---- Products (each image lives in the images/ folder; swap in your own photos) ----
   var PRODUCTS = [
-    { id: 1, name: "Stoneware Mug Set", cat: "Kitchen", price: 28, rating: 4.8, icon: "☕" },
-    { id: 2, name: "Cast Iron Skillet", cat: "Kitchen", price: 45, rating: 4.9, icon: "🍳" },
-    { id: 3, name: "Walnut Cutting Board", cat: "Kitchen", price: 38, rating: 4.7, icon: "🪵" },
-    { id: 4, name: "Linen Throw Blanket", cat: "Living", price: 64, rating: 4.6, icon: "🧶" },
-    { id: 5, name: "Soy Wax Candle", cat: "Living", price: 18, rating: 4.5, icon: "🕯️" },
-    { id: 6, name: "Ceramic Plant Pot", cat: "Living", price: 22, rating: 4.4, icon: "🪴" },
-    { id: 7, name: "Desk Lamp", cat: "Desk", price: 52, rating: 4.7, icon: "💡" },
-    { id: 8, name: "Hardcover Notebook", cat: "Desk", price: 14, rating: 4.8, icon: "📓" },
-    { id: 9, name: "Wireless Charger", cat: "Desk", price: 30, rating: 4.3, icon: "🔌" }
+    { id: 1, name: "Stoneware Mug Set", cat: "Kitchen", price: 28, rating: 4.8, img: "images/p1.svg" },
+    { id: 2, name: "Cast Iron Skillet", cat: "Kitchen", price: 45, rating: 4.9, img: "images/p2.svg" },
+    { id: 3, name: "Walnut Cutting Board", cat: "Kitchen", price: 38, rating: 4.7, img: "images/p3.svg" },
+    { id: 4, name: "Linen Throw Blanket", cat: "Living", price: 64, rating: 4.6, img: "images/p4.svg" },
+    { id: 5, name: "Soy Wax Candle", cat: "Living", price: 18, rating: 4.5, img: "images/p5.svg" },
+    { id: 6, name: "Ceramic Plant Pot", cat: "Living", price: 22, rating: 4.4, img: "images/p6.svg" },
+    { id: 7, name: "Desk Lamp", cat: "Desk", price: 52, rating: 4.7, img: "images/p7.svg" },
+    { id: 8, name: "Hardcover Notebook", cat: "Desk", price: 14, rating: 4.8, img: "images/p8.svg" },
+    { id: 9, name: "Wireless Charger", cat: "Desk", price: 30, rating: 4.3, img: "images/p9.svg" }
   ];
 
   var cart = {}, cat = "All";
@@ -50,7 +50,7 @@
     $("empty").hidden = list.length > 0;
     list.forEach(function (p) {
       var c = el("article", "card");
-      c.innerHTML = "<div class='pic' aria-hidden='true'>" + p.icon + "</div><div class='body'><h3>" + p.name +
+      c.innerHTML = "<div class='pic'><img src='" + p.img + "' alt='" + p.name + "' loading='lazy'></div><div class='body'><h3>" + p.name +
         "</h3><span class='meta'>" + p.cat + " · ★ " + p.rating.toFixed(1) + "</span><span class='price'>" + money(p.price) + "</span></div>";
       var b = el("button", "add", "Add to cart"); b.type = "button";
       b.onclick = function () { add(p.id); b.textContent = "Added ✓"; setTimeout(function () { b.textContent = "Add to cart"; }, 900); };
@@ -69,7 +69,7 @@
     ids.forEach(function (id) {
       var p = byId(id); if (!p) { delete cart[id]; return; }
       var q = cart[id]; sub += p.price * q; n += q;
-      var li = el("li", "", "<div class='t' aria-hidden='true'>" + p.icon + "</div><div><div class='n'>" + p.name + "</div><div class='qty'></div></div><strong>" + money(p.price * q) + "</strong>");
+      var li = el("li", "", "<div class='t'><img src='" + p.img + "' alt=''></div><div><div class='n'>" + p.name + "</div><div class='qty'></div></div><strong>" + money(p.price * q) + "</strong>");
       var qty = li.querySelector(".qty");
       var minus = el("button", "", "−"), plus = el("button", "", "+"), rm = el("button", "rm", "Remove");
       minus.setAttribute("aria-label", "Decrease quantity"); plus.setAttribute("aria-label", "Increase quantity");
@@ -105,6 +105,9 @@
   };
   $("again").onclick = function () { open(false); };
 
+  Array.prototype.forEach.call(document.querySelectorAll(".tile"), function (t) {
+    t.onclick = function () { cat = t.getAttribute("data-cat"); renderCats(); renderGrid(); $("shop").scrollIntoView({ behavior: "smooth" }); };
+  });
   $("q").oninput = renderGrid;
   $("sort").onchange = renderGrid;
   $("freeAt").textContent = money(FREE_SHIPPING_AT);

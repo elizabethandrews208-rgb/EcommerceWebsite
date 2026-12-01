@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hearth &amp; Home – Online Store</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
@@ -13,11 +13,21 @@
 </header>
 
 <section class="hero">
-  <h1>Everyday things, made well.</h1>
-  <p>Kitchen, living and desk essentials. Free delivery on orders over <span id="freeAt"></span>.</p>
+  <div class="hero-text">
+    <h1>Everyday things, made well.</h1>
+    <p>Kitchen, living and desk essentials. Free delivery on orders over <span id="freeAt"></span>.</p>
+    <a class="shop-now" href="#shop">Shop the collection</a>
+  </div>
+  <img class="hero-img" src="images/hero.svg" alt="A warm, sunlit living room with shelves, a plant and a desk lamp">
 </section>
 
-<main>
+<section class="tiles" aria-label="Shop by category">
+  <button class="tile" data-cat="Kitchen"><img src="images/p1.svg" alt=""><span>Kitchen</span></button>
+  <button class="tile" data-cat="Living"><img src="images/p4.svg" alt=""><span>Living</span></button>
+  <button class="tile" data-cat="Desk"><img src="images/p7.svg" alt=""><span>Desk</span></button>
+</section>
+
+<main id="shop">
   <div class="tools">
     <input id="q" type="search" placeholder="Search products" aria-label="Search products">
     <div id="cats" class="cats" role="group" aria-label="Categories"></div>
@@ -32,13 +42,18 @@
   <p id="empty" class="empty" hidden>No products match your search.</p>
 </main>
 
+<section class="promo">
+  <img src="images/banner.svg" alt="">
+  <div><h2>Gifting made simple</h2><p>Every order arrives wrapped and ready to give.</p></div>
+</section>
+
 <footer>© Hearth &amp; Home. This is a demo store; no real orders are placed.</footer>
 
 <div id="scrim" class="scrim" hidden></div>
 <aside id="drawer" class="drawer" aria-label="Shopping cart" aria-hidden="true">
   <div class="d-head"><h2>Your cart</h2><button id="close" aria-label="Close cart">✕</button></div>
   <ul id="items"></ul>
-  <p id="cartEmpty" class="empty">Your cart is empty.</p>
+  <div id="cartEmpty" class="empty"><img src="images/empty-cart.svg" alt="" class="illus"><p>Your cart is empty.</p></div>
   <div class="d-foot" id="foot">
     <div class="line"><span>Subtotal</span><strong id="sub"></strong></div>
     <div class="line"><span>Delivery</span><span id="ship"></span></div>
@@ -46,7 +61,7 @@
     <button class="primary" id="checkout">Checkout</button>
   </div>
   <div id="done" class="done" hidden>
-    <h2>Thank you! 🎉</h2>
+    <img src="images/thanks.svg" alt="" class="illus"><h2>Thank you!</h2>
     <p>Your demo order is confirmed. Order <strong id="orderNo"></strong>.</p>
     <button class="primary" id="again">Keep shopping</button>
   </div>
