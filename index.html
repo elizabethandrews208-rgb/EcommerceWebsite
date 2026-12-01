@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hearth &amp; Home – Online Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#">Hearth &amp; Home</a>
+  <button id="cartBtn" class="cart-btn" aria-label="Open cart">Cart <span id="count">0</span></button>
+</header>
+
+<section class="hero">
+  <h1>Everyday things, made well.</h1>
+  <p>Kitchen, living and desk essentials. Free delivery on orders over <span id="freeAt"></span>.</p>
+</section>
+
+<main>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search products" aria-label="Search products">
+    <div id="cats" class="cats" role="group" aria-label="Categories"></div>
+    <select id="sort" aria-label="Sort products">
+      <option value="featured">Featured</option>
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="rating">Top rated</option>
+    </select>
+  </div>
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>No products match your search.</p>
+</main>
+
+<footer>© Hearth &amp; Home. This is a demo store; no real orders are placed.</footer>
+
+<div id="scrim" class="scrim" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="d-head"><h2>Your cart</h2><button id="close" aria-label="Close cart">✕</button></div>
+  <ul id="items"></ul>
+  <p id="cartEmpty" class="empty">Your cart is empty.</p>
+  <div class="d-foot" id="foot">
+    <div class="line"><span>Subtotal</span><strong id="sub"></strong></div>
+    <div class="line"><span>Delivery</span><span id="ship"></span></div>
+    <div class="line total"><span>Total</span><strong id="total"></strong></div>
+    <button class="primary" id="checkout">Checkout</button>
+  </div>
+  <div id="done" class="done" hidden>
+    <h2>Thank you! 🎉</h2>
+    <p>Your demo order is confirmed. Order <strong id="orderNo"></strong>.</p>
+    <button class="primary" id="again">Keep shopping</button>
+  </div>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>
